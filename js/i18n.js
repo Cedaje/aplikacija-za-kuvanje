@@ -29,7 +29,37 @@ const STRINGS = {
   cyrillic: "Ćirilica",
   tapToCheck: "Dodirni sastojak kad ga pripremiš.",
   ingredientsForStep: "Sastojci",
-  close: "Zatvori"
+  close: "Zatvori",
+  newRecipe: "Novi recept",
+  editRecipe: "Izmeni recept",
+  edit: "Izmeni",
+  delete: "Obriši",
+  save: "Sačuvaj",
+  cancel: "Otkaži",
+  fieldTitle: "Naziv",
+  fieldTitlePh: "npr. Sarma",
+  fieldDescription: "Kratak opis",
+  fieldDescriptionPh: "npr. Bakina sarma od kiselog kupusa",
+  fieldServings: "Porcije",
+  fieldMinutes: "Vreme (min)",
+  fieldPhoto: "Fotografija",
+  addPhoto: "Dodaj fotografiju",
+  removePhoto: "Ukloni fotografiju",
+  fieldIcon: "Sličica",
+  fieldIngredients: "Sastojci",
+  ingredientsHelp: "Jedan sastojak po redu, npr. \"500 g mlevenog mesa\". Red koji se završava dvotačkom je grupa, npr. \"Za sos:\".",
+  fieldSteps: "Priprema",
+  stepsHelp: "Jedan korak po redu. Naslov koraka piši pre dvotačke, a tajmer u zagradi, npr. \"Ispeci: Peci 20 minuta. (20 min)\".",
+  pasteRecipe: "Nalepi recept iz chata",
+  pasteHelp: "Kopiraj recept koji ti je Claude napravio i nalepi ga ovde. Polja će se sama popuniti, a ti ih pre čuvanja možeš proveriti.",
+  pasteApply: "Popuni formular",
+  pasteEmpty: "Nisam prepoznao recept u ovom tekstu. Proveri da li ima delove \"Sastojci:\" i \"Priprema:\".",
+  errorTitle: "Upiši naziv recepta.",
+  errorContent: "Dodaj bar jedan sastojak ili korak.",
+  deleteConfirm: "Obrisati ovaj recept?",
+  deleteConfirmText: "Recept će biti trajno obrisan sa ovog telefona.",
+  myRecipe: "Moj recept",
+  storageFull: "Nema dovoljno mesta za čuvanje. Pokušaj sa manjom fotografijom."
 };
 
 const SINGLE = {
@@ -63,6 +93,15 @@ export function toCyrillic(text) {
   return out;
 }
 
+const CYR_TO_LAT = {};
+for (const [lat, cyr] of Object.entries(SINGLE)) CYR_TO_LAT[cyr] = lat;
+Object.assign(CYR_TO_LAT, { Љ: "Lj", љ: "lj", Њ: "Nj", њ: "nj", Џ: "Dž", џ: "dž" });
+
+export function toLatin(text) {
+  if (!text) return text;
+  return [...text].map((ch) => CYR_TO_LAT[ch] ?? ch).join("");
+}
+
 let script = "latin";
 
 export function setScript(value) {
@@ -75,7 +114,7 @@ export function getScript() {
 
 // Prikazuje bilo koji tekst (i tekst recepta) u izabranom pismu.
 export function tx(text) {
-  return script === "cyrillic" ? toCyrillic(text) : text;
+  return script === "cyrillic" ? toCyrillic(text) : toLatin(text);
 }
 
 // Prevod fiksnih tekstova aplikacije.
