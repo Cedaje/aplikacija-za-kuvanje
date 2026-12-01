@@ -1,6 +1,6 @@
 // Čuva aplikaciju na telefonu da radi i bez interneta.
 // Kada menjaš fajlove, povećaj broj verzije.
-const CACHE = "kuvar-v1";
+const CACHE = "kuvar-v2";
 const FILES = [
   "./",
   "./index.html",
@@ -9,6 +9,8 @@ const FILES = [
   "./js/app.js",
   "./js/i18n.js",
   "./js/recipes.js",
+  "./js/store.js",
+  "./js/format.js",
   "./icons/icon.svg",
   "./icons/icon-192.png",
   "./icons/icon-512.png"
