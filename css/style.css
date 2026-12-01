@@ -1,0 +1,322 @@
+:root {
+  --bg: #fbf7f2;
+  --surface: #ffffff;
+  --text: #1c1917;
+  --muted: #78716c;
+  --line: #e7e0d8;
+  --accent: #c2410c;
+  --accent-text: #ffffff;
+  --accent-soft: #fdecdf;
+  --ok: #15803d;
+  --radius: 16px;
+  --shadow: 0 1px 2px rgba(28, 25, 23, 0.06), 0 2px 8px rgba(28, 25, 23, 0.05);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1c1917;
+    --surface: #292524;
+    --text: #f5f5f4;
+    --muted: #a8a29e;
+    --line: #3f3a36;
+    --accent: #fb923c;
+    --accent-text: #1c1917;
+    --accent-soft: #3b2a1f;
+    --ok: #4ade80;
+    --shadow: none;
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 18px;
+  line-height: 1.5;
+  -webkit-tap-highlight-color: transparent;
+}
+
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+
+.icon {
+  width: 1.1em; height: 1.1em; flex: none;
+  fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+  vertical-align: -0.15em;
+}
+
+/* ---------- Gornja traka ---------- */
+
+.topbar {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: calc(env(safe-area-inset-top) + 8px) 12px 8px;
+  background: var(--bg);
+  border-bottom: 1px solid transparent;
+}
+.topbar h1 { margin: 0 4px; font-size: 1.6rem; }
+.topbar-title {
+  flex: 1; text-align: center; font-weight: 600; font-size: 1rem;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.icon-btn {
+  width: 48px; height: 48px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 1.3rem;
+}
+.icon-btn:active { background: var(--line); }
+.icon-btn.placeholder { visibility: hidden; }
+
+.page { max-width: 640px; margin: 0 auto; padding: 8px 16px 120px; }
+
+/* ---------- Početna ---------- */
+
+.search {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
+  padding: 0 18px; margin: 4px 0 20px; color: var(--muted);
+}
+.search input {
+  flex: 1; min-width: 0; border: 0; outline: 0; background: transparent;
+  font: inherit; color: var(--text); padding: 14px 0;
+}
+
+.recipe-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.recipe-card {
+  display: flex; align-items: center; gap: 16px;
+  background: var(--surface); border-radius: var(--radius); padding: 14px;
+  box-shadow: var(--shadow); border: 1px solid var(--line);
+}
+.recipe-card:active { transform: scale(0.99); }
+.emoji {
+  width: 64px; height: 64px; border-radius: 14px; flex: none;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2.2rem; background: var(--accent-soft);
+}
+.card-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.card-title { font-weight: 600; line-height: 1.3; }
+.card-meta { display: flex; gap: 14px; color: var(--muted); font-size: 0.9rem; margin: 0; }
+.card-meta span { display: inline-flex; align-items: center; gap: 4px; }
+.empty { color: var(--muted); text-align: center; padding: 40px 0; }
+
+/* ---------- Recept ---------- */
+
+.hero {
+  height: 140px; border-radius: var(--radius); background: var(--accent-soft);
+  display: flex; align-items: center; justify-content: center; font-size: 4.5rem;
+}
+.recipe h1 { font-size: 1.7rem; line-height: 1.2; margin: 20px 0 8px; }
+.lead { color: var(--muted); margin: 0 0 8px; }
+.recipe section { margin-top: 32px; }
+.recipe h2 { font-size: 1.3rem; margin: 0; }
+.section-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.hint { color: var(--muted); font-size: 0.9rem; margin: 6px 0 10px; }
+
+.stepper {
+  display: inline-flex; align-items: center; gap: 4px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 4px;
+}
+.stepper button {
+  width: 40px; height: 40px; border-radius: 50%; font-size: 1.4rem; line-height: 1;
+  background: var(--accent-soft); color: var(--accent); font-weight: 700;
+}
+.stepper span { min-width: 54px; text-align: center; display: inline-flex; gap: 4px; align-items: center; justify-content: center; }
+
+.ingredients { list-style: none; margin: 0; padding: 0; }
+.ingredients .group {
+  font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
+  color: var(--muted); padding: 16px 0 4px;
+}
+.ingredient {
+  width: 100%; display: flex; align-items: center; gap: 12px; text-align: left;
+  padding: 10px 0; border-bottom: 1px solid var(--line);
+}
+.ingredient .box {
+  width: 26px; height: 26px; border-radius: 8px; border: 2px solid var(--line); flex: none;
+  display: inline-flex; align-items: center; justify-content: center; color: transparent;
+}
+.ingredient .qty { font-weight: 700; min-width: 5.5em; }
+.ingredient.checked .box { background: var(--ok); border-color: var(--ok); color: #fff; }
+.ingredient.checked .qty, .ingredient.checked .name { text-decoration: line-through; color: var(--muted); }
+
+.steps { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 20px; }
+.step { display: flex; gap: 14px; }
+.step .num {
+  width: 34px; height: 34px; border-radius: 50%; flex: none;
+  background: var(--accent); color: var(--accent-text); font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+}
+.step h3 { margin: 2px 0 4px; font-size: 1.05rem; }
+.step p { margin: 0; }
+
+.timer-btn {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: 10px;
+  padding: 10px 16px; border-radius: 999px; font-weight: 600;
+  background: var(--accent-soft); color: var(--accent);
+}
+.timer-btn.running { background: var(--accent); color: var(--accent-text); }
+.timer-btn.done { background: var(--ok); color: #fff; animation: pulse 1s infinite; }
+@keyframes pulse { 50% { opacity: 0.6; } }
+
+/* ---------- Dugmad ---------- */
+
+.bottom-action {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 5;
+  padding: 12px 16px calc(env(safe-area-inset-bottom) + 12px);
+  background: linear-gradient(transparent, var(--bg) 30%);
+  display: flex; justify-content: center;
+}
+.primary-btn, .secondary-btn {
+  display: flex; align-items: center; justify-content: center;
+  min-height: 56px; padding: 0 28px; border-radius: 999px;
+  font-weight: 700; font-size: 1.1rem; width: 100%; max-width: 608px;
+}
+.primary-btn { background: var(--accent); color: var(--accent-text); box-shadow: var(--shadow); }
+.secondary-btn { background: var(--surface); border: 1px solid var(--line); }
+.primary-btn:active, .secondary-btn:active { transform: scale(0.98); }
+
+/* ---------- Režim kuvanja ---------- */
+
+.progress { height: 6px; background: var(--line); }
+.progress span { display: block; height: 100%; background: var(--accent); transition: width 0.3s; }
+
+.cook { max-width: 640px; margin: 0 auto; padding: 24px 20px 140px; }
+.cook h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 16px; }
+.cook-text { font-size: 1.4rem; line-height: 1.55; margin: 0; }
+.cook-timer .timer-btn { font-size: 1.3rem; padding: 14px 24px; margin-top: 24px; }
+.cook-ingredients {
+  margin-top: 32px; padding: 16px 18px; border-radius: var(--radius);
+  background: var(--surface); border: 1px solid var(--line);
+}
+.cook-ingredients h2 { margin: 0 0 8px; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+.cook-ingredients ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.cook-ingredients .qty { font-weight: 700; }
+
+.cook-nav {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  display: grid; grid-template-columns: 1fr 2fr; gap: 12px;
+  padding: 12px 16px calc(env(safe-area-inset-bottom) + 12px);
+  background: var(--bg); border-top: 1px solid var(--line);
+  max-width: 640px; margin: 0 auto;
+}
+
+.finish { text-align: center; padding-top: 15vh; }
+.finish .hero.big { height: 160px; width: 160px; border-radius: 50%; margin: 0 auto 24px; font-size: 5rem; }
+.finish .primary-btn { margin-top: 32px; }
+
+/* ---------- Tajmeri na dnu ---------- */
+
+#timer-bar {
+  position: fixed; left: 0; right: 0; z-index: 20;
+  bottom: calc(env(safe-area-inset-bottom) + 88px);
+  display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 0 16px;
+  pointer-events: none;
+}
+.timer-chip {
+  pointer-events: auto;
+  display: flex; align-items: center; gap: 10px; max-width: 100%;
+  padding: 10px 16px; border-radius: 999px;
+  background: var(--text); color: var(--bg); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+.timer-chip span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.timer-chip.done { background: var(--ok); color: #fff; animation: pulse 1s infinite; }
+
+/* ---------- Podešavanja ---------- */
+
+.sheet-backdrop {
+  position: fixed; inset: 0; z-index: 30; background: rgba(0, 0, 0, 0.4);
+  display: flex; align-items: flex-end; justify-content: center;
+}
+.sheet {
+  width: 100%; max-width: 640px; background: var(--bg);
+  border-radius: 24px 24px 0 0; padding: 8px 20px calc(env(safe-area-inset-bottom) + 28px);
+}
+.sheet-head { display: flex; align-items: center; justify-content: space-between; }
+.sheet-head h2 { margin: 0; font-size: 1.3rem; }
+.label { color: var(--muted); font-size: 0.9rem; margin: 12px 0 8px; }
+.segmented {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
+  background: var(--line); border-radius: 14px; padding: 4px;
+}
+.segmented button { padding: 12px; border-radius: 10px; font-weight: 600; }
+.segmented button.active { background: var(--surface); box-shadow: var(--shadow); }
+
+/* ---------- Slike recepata ---------- */
+
+.has-image { overflow: hidden; padding: 0; }
+.has-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hero.has-image { height: 220px; }
+
+/* ---------- Dugme za novi recept ---------- */
+
+.fab {
+  position: fixed; right: 16px; bottom: calc(env(safe-area-inset-bottom) + 20px); z-index: 5;
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 56px; padding: 0 22px 0 18px; border-radius: 999px;
+  background: var(--accent); color: var(--accent-text); font-weight: 700;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+.fab .icon { width: 1.4em; height: 1.4em; stroke-width: 2.5; }
+
+/* ---------- Izmena i brisanje ---------- */
+
+.danger-zone { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 40px; }
+.danger-zone .secondary-btn { gap: 8px; font-size: 1rem; min-height: 48px; }
+.secondary-btn.danger { color: #b91c1c; }
+.primary-btn.danger { background: #b91c1c; color: #fff; }
+@media (prefers-color-scheme: dark) {
+  .secondary-btn.danger { color: #f87171; }
+}
+
+.sheet p { margin: 8px 0; }
+.sheet-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
+.sheet textarea { margin: 8px 0; }
+.sheet .primary-btn { margin-top: 8px; }
+
+/* ---------- Formular ---------- */
+
+.paste-btn {
+  width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 52px; border-radius: var(--radius); margin: 4px 0 24px;
+  border: 2px dashed var(--accent); color: var(--accent); font-weight: 700;
+  background: var(--accent-soft);
+}
+
+.field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 20px; min-width: 0; }
+.field > span { font-weight: 600; }
+.field small { color: var(--muted); font-size: 0.85rem; line-height: 1.4; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+input:not([type=file]):not([type=search]), textarea {
+  width: 100%; font: inherit; color: var(--text);
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+  padding: 12px 14px; outline: none;
+}
+textarea { resize: vertical; line-height: 1.5; font-size: 1rem; }
+input:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+
+.photo-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.secondary-btn.small { width: auto; min-height: 44px; padding: 0 18px; font-size: 1rem; gap: 8px; cursor: pointer; }
+.photo-thumb { position: relative; display: block; width: 88px; height: 88px; border-radius: 12px; overflow: hidden; }
+.photo-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.photo-thumb button {
+  position: absolute; top: 4px; right: 4px; width: 28px; height: 28px; border-radius: 50%;
+  background: rgba(0, 0, 0, 0.6); color: #fff; display: flex; align-items: center; justify-content: center;
+}
+
+.emoji-picker { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; }
+.emoji-picker button {
+  aspect-ratio: 1; border-radius: 10px; font-size: 1.5rem;
+  background: var(--surface); border: 2px solid transparent;
+}
+.emoji-picker button.active { border-color: var(--accent); background: var(--accent-soft); }
+
+.form-error { color: #b91c1c; font-weight: 600; min-height: 1.5em; margin: 0; }
+@media (prefers-color-scheme: dark) { .form-error { color: #f87171; } }
